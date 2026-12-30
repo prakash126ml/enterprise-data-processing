@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P01",
+    "start": "table:mysql:insurance_source:insurance_source:customer_source",
+    "target": "table:sqlserver:insurance_core:dbo:customers",
+    "reachable": true
+  },
+  {
+    "id": "P02",
+    "start": "table:mysql:insurance_source:insurance_source:customer_source",
+    "target": "api:GET:/api/v1/customers/{id}",
+    "reachable": true
+  },
+  {
+    "id": "P03",
+    "start": "table:mysql:insurance_source:insurance_source:customer_source",
+    "target": "api:GET:/api/v1/customers/{id}/portfolio",
+    "reachable": true
+  },
+  {
+    "id": "P04",
+    "start": "table:mysql:insurance_source:insurance_source:payment_source",
+    "target": "table:sqlserver:insurance_core:dbo:transactions",
+    "reachable": true
+  },
+  {
+    "id": "P05",
+    "start": "table:postgresql:insurance_partner:public:claim_source",
+    "target": "api:GET:/api/v1/claims",
+    "reachable": true
+  },
+  {
+    "id": "P06",
+    "start": "table:sqlserver:insurance_core:dbo:customers",
+    "target": "table:sqlserver:insurance_core:mart:customer_summary",
+    "reachable": true
+  },
+  {
+    "id": "P07",
+    "start": "table:sqlserver:insurance_core:dbo:customers",
+    "target": "table:mysql:insurance_source:insurance_source:customer_source",
+    "reachable": false
+  },
+  {
+    "id": "P08",
+    "start": "table:postgresql:insurance_partner:public:claim_source",
+    "target": "api:GET:/api/v1/customers/{id}",
+    "reachable": false
+  }
+]

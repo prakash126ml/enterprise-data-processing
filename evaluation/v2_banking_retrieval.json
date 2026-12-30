@@ -1,0 +1,23 @@
+[
+  {
+    "id": "Q01",
+    "question": "Find daily balances table",
+    "expected": [
+      "project:banking:table:ledger-db:public:daily_balances"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "Find balance report view",
+    "expected": [
+      "project:banking:view:ledger-db:public:balance_report"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Find nightly snapshot module",
+    "expected": [
+      "project:banking:python:worker:jobs/nightly/snapshot.py"
+    ]
+  }
+]

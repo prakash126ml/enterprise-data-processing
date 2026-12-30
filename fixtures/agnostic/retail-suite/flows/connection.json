@@ -1,0 +1,9 @@
+{
+  "name": "shop_connection",
+  "properties": {
+    "type": "MySql",
+    "typeProperties": {
+      "database": "retail_catalog"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "project_id": "retail",
+  "repositories": [
+    {
+      "id": "shop",
+      "path": "../fixtures/agnostic/retail-suite"
+    }
+  ],
+  "databases": [
+    {
+      "id": "catalog",
+      "engine": "mysql",
+      "database": "retail_catalog",
+      "schema": "retail_catalog"
+    }
+  ],
+  "bindings": [
+    {
+      "repo": "shop",
+      "glob": "*.sql",
+      "database": "catalog"
+    },
+    {
+      "repo": "shop",
+      "glob": "*.java",
+      "database": "catalog"
+    },
+    {
+      "repo": "shop",
+      "glob": "*.py",
+      "database": "catalog"
+    }
+  ]
+}

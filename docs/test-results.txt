@@ -1,0 +1,69 @@
+Phase 5 v0.2 validation — Python 3.13.5
+Original Phase 2/3/4 archives extracted alongside revised Phase 5. Static offline only.
+.............................................                            [100%]
+45 passed in 1.21s
+=== insurance ===
+{
+  "project": "insurance",
+  "nodes": 678,
+  "relationships": 1076,
+  "review_items": 36,
+  "documents": 304,
+  "coverage": {
+    "files_by_adapter": {
+      "ADFAdapter": 32,
+      "SQLAdapter": 11,
+      "PythonAdapter": 43,
+      "JavaAdapter": 27
+    },
+    "issue_counts": {
+      "unbound_sql_reference": 19,
+      "dynamic_python_sql": 13,
+      "unresolved_sql_reference": 3,
+      "dynamic_catalog_access": 1
+    },
+    "snapshot": "full_rebuild"
+  }
+}
+Questions: 25 Hit@5: 0.92 Recall@5: 0.92 MRR@5: 0.8213333333333334 Paths: 8 8
+Misses: ['Q23', 'Q24']
+=== banking ===
+{
+  "project": "banking",
+  "nodes": 15,
+  "relationships": 19,
+  "review_items": 0,
+  "documents": 5,
+  "coverage": {
+    "files_by_adapter": {
+      "SQLAdapter": 1,
+      "PythonAdapter": 1
+    },
+    "issue_counts": {},
+    "snapshot": "full_rebuild"
+  }
+}
+Questions: 3 Hit@5: 1.0 Recall@5: 1.0 MRR@5: 1.0 Paths: 2 2
+Misses: []
+=== retail ===
+{
+  "project": "retail",
+  "nodes": 30,
+  "relationships": 50,
+  "review_items": 0,
+  "documents": 15,
+  "coverage": {
+    "files_by_adapter": {
+      "PythonAdapter": 1,
+      "JavaAdapter": 2,
+      "SQLAdapter": 1,
+      "ADFAdapter": 4
+    },
+    "issue_counts": {},
+    "snapshot": "full_rebuild"
+  }
+}
+Questions: 3 Hit@5: 1.0 Recall@5: 1.0 MRR@5: 1.0 Paths: 2 2
+Misses: []
+Notebooks 01–04: nbclient execution succeeded. Kernel startup stalled before 05 in authoring runtime; all eight notebooks subsequently executed their Python code cells sequentially with per-notebook namespaces successfully. Full Jupyter kernel verification for 05–08 pending on Mac.
+Live database operations not tested for this revision; no Neo4j or OpenAI use. Cross-domain fixtures are tiny development cases, not production or held-out evidence.

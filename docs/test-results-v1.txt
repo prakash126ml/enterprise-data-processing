@@ -1,0 +1,26 @@
+Phase 5 validation (authoring environment; source archives v0.1.0 of Phases 2–4)
+Python 3.13.5; pandas 2.2.3; pytest 9.0.2; nbformat 5.10.4.
+
+$ PYTHONPATH=src python -m pytest -q
+....................... [100%]
+23 passed in 0.36s
+
+$ PYTHONPATH=src python -m insurance_processing extract
+EXTRACTED: 566 nodes, 942 relationships, 1 review items, 294 retrieval documents
+$ PYTHONPATH=src python -m insurance_processing evaluate
+Cases: 25 | Hit@5: 92.0% | Recall@5: 92.0% | MRR@5: 0.841 | Path checks: 8/8
+Misses: Q23 (MySQL linked service), Q24 (Python local pipeline orchestration module).
+The evaluation cases are a curated development benchmark, not held-out. No LLM answer or embedding evaluation.
+
+Fixture quality: PASS. Customers=3, policies=3, claims=2, payments=3. Independently computed summary matched original fixture expected values.
+
+Notebook execution with nbclient, Python 3 kernel, repository root cwd:
+PASS 01_source_data_analysis.ipynb
+PASS 02_data_cleaning.ipynb
+PASS 03_transformation.ipynb
+PASS 04_data_quality.ipynb
+PASS 05_pipeline_execution_analysis.ipynb (no user runtime logs available in authoring environment)
+PASS 06_metadata_extraction.ipynb
+PASS 07_lineage_and_retrieval.ipynb
+
+Live database connectivity/reconciliation and observed inventory comparison: not executed here; run on user's Mac. No Azure or OpenAI requests made. Archives do not contain Git histories; commit evidence is null in authoring results. Counts may change when local source files differ.

@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+runtime/
+*.db
+*.sqlite*
+*.pem
+*.key
+*.pfx
+.DS_Store
+# Local onboarding configuration (may contain private paths)
+configs/*.local.json

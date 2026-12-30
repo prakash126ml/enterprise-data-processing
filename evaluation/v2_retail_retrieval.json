@@ -1,0 +1,23 @@
+[
+  {
+    "id": "Q01",
+    "question": "Find the stock refresh pipeline",
+    "expected": [
+      "project:retail:pipeline:shop:refresh_stock"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "Find the inventory stock GET API",
+    "expected": [
+      "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Find stock report view",
+    "expected": [
+      "project:retail:view:catalog:retail_catalog:stock_report"
+    ]
+  }
+]

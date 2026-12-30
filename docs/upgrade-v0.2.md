@@ -1,0 +1,7 @@
+# Upgrade and acceptance
+
+This release preserves v0.1's `insurance_processing` API and demo commands. Use `enterprise_knowledge` for all new metadata operations. The original ID namespace and v2 namespace cannot be mixed. No database schema migration is required; phases 1–4 remain unchanged. Use v2 metadata from `runtime/insurance/metadata.json` in the future Neo4j phase.
+
+Fresh setup: extract the archive into the existing workspace. Existing v0.1: back up or commit tracked changes; extract the archive into a temporary directory and copy the changed source/config/notebooks/tests/docs into the existing checkout. Preserve `.git`, `.venv`, user changes and runtime. Reinstall editable package. Do not run unzip over unrelated repositories. Verify `python -m pip show enterprise-data-processing` reports 0.2.0.
+
+Acceptance: all available tests pass, insurance 12 pipelines/13 datasets/19 tables/8 procedures/7 views/22 routes, original eight path cases pass, banking and retail cases pass; review extraction issues. CI skips six original workspace-only tests when sibling repositories are absent. New metadata remains separate by project. The generic engine accepts one or more repositories; fixtures explicitly test 1–4. This is a local proof of concept with documented parser limits, not a universal static analyzer. Full refresh is the chosen correctness-first update policy; true incremental parsing and Neo4j stale-record reconciliation are future work.

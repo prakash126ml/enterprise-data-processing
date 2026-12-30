@@ -1,0 +1,21 @@
+{
+  "name": "refresh_stock",
+  "properties": {
+    "activities": [
+      {
+        "name": "copy",
+        "type": "Copy",
+        "inputs": [
+          {
+            "referenceName": "product_dataset"
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "stock_dataset"
+          }
+        ]
+      }
+    ]
+  }
+}

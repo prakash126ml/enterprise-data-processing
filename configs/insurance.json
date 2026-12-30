@@ -1,0 +1,101 @@
+{
+  "project_id": "insurance",
+  "repositories": [
+    {
+      "id": "enterprise-data-factory",
+      "path": "../../enterprise-data-factory"
+    },
+    {
+      "id": "enterprise-database-platform",
+      "path": "../../enterprise-database-platform"
+    },
+    {
+      "id": "enterprise-java-backend",
+      "path": "../../enterprise-java-backend"
+    },
+    {
+      "id": "enterprise-data-processing",
+      "path": "../../enterprise-data-processing"
+    }
+  ],
+  "databases": [
+    {
+      "id": "source",
+      "engine": "mysql",
+      "database": "insurance_source",
+      "schema": "insurance_source"
+    },
+    {
+      "id": "partner",
+      "engine": "postgresql",
+      "database": "insurance_partner",
+      "schema": "public"
+    },
+    {
+      "id": "core",
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "dbo"
+    }
+  ],
+  "bindings": [
+    {
+      "repo": "enterprise-database-platform",
+      "glob": "sql/mysql/*.sql",
+      "database": "source"
+    },
+    {
+      "repo": "enterprise-database-platform",
+      "glob": "sql/postgresql/*.sql",
+      "database": "partner"
+    },
+    {
+      "repo": "enterprise-database-platform",
+      "glob": "sql/sqlserver/*.sql",
+      "database": "core"
+    },
+    {
+      "repo": "enterprise-data-factory",
+      "glob": "fixtures/mysql/*.sql",
+      "database": "source"
+    },
+    {
+      "repo": "enterprise-data-factory",
+      "glob": "fixtures/postgresql/*.sql",
+      "database": "partner"
+    },
+    {
+      "repo": "enterprise-data-factory",
+      "glob": "fixtures/sqlserver/*.sql",
+      "database": "core"
+    },
+    {
+      "repo": "enterprise-java-backend",
+      "glob": "**/*.java",
+      "database": "core"
+    },
+    {
+      "repo": "enterprise-java-backend",
+      "glob": "**/*.java",
+      "database": "source",
+      "receiver": "mysql"
+    },
+    {
+      "repo": "enterprise-java-backend",
+      "glob": "**/*.java",
+      "database": "partner",
+      "receiver": "postgres"
+    }
+  ],
+  "exclude": [
+    "fixtures/agnostic/*",
+    "evaluation/*",
+    "contracts/*",
+    "deploy/*",
+    "fixtures/demo_seed.json",
+    "**/fixtures/demo_seed.json",
+    "**/fixtures/agnostic/*",
+    "**/fixtures/agnostic",
+    "notebooks/.ipynb_checkpoints/*"
+  ]
+}

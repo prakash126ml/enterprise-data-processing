@@ -1,0 +1,33 @@
+{
+  "project_id": "banking",
+  "repositories": [
+    {
+      "id": "ledger",
+      "path": "../fixtures/agnostic/bank-ledger"
+    },
+    {
+      "id": "worker",
+      "path": "../fixtures/agnostic/bank-worker"
+    }
+  ],
+  "databases": [
+    {
+      "id": "ledger-db",
+      "engine": "postgresql",
+      "database": "bank_ledger",
+      "schema": "public"
+    }
+  ],
+  "bindings": [
+    {
+      "repo": "ledger",
+      "glob": "*.sql",
+      "database": "ledger-db"
+    },
+    {
+      "repo": "worker",
+      "glob": "*.py",
+      "database": "ledger-db"
+    }
+  ]
+}

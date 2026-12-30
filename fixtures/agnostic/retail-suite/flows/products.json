@@ -1,0 +1,12 @@
+{
+  "name": "product_dataset",
+  "properties": {
+    "type": "MySqlTable",
+    "linkedServiceName": {
+      "referenceName": "shop_connection"
+    },
+    "typeProperties": {
+      "tableName": "products"
+    }
+  }
+}
